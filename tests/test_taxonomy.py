@@ -1,0 +1,132 @@
+import unittest
+from dataclasses import FrozenInstanceError
+
+from scripts.taxonomy import Classification, TOPIC_PHRASES, classify_question
+
+
+CANONICAL_TOPICS = (
+    "Introduction, demand and supply",
+    "Elasticities",
+    "Government intervention",
+    "Market failure and externalities",
+    "Public goods and common-access resources",
+    "GDP, circular flow and business cycle",
+    "Aggregate demand and aggregate supply",
+    "Economic growth",
+    "Income inequality, Lorenz and Gini",
+    "Tax systems and Laffer curve",
+)
+
+
+class TaxonomyTests(unittest.TestCase):
+    def test_uses_exact_canonical_topics(self):
+        self.assertEqual(tuple(TOPIC_PHRASES), CANONICAL_TOPICS)
+
+    def test_classification_is_frozen(self):
+        result = classify_question("Explain demand.", marks=2)
+
+        with self.assertRaises(FrozenInstanceError):
+            result.in_scope = False
+        self.assertIsInstance(result, Classification)
+        self.assertIsInstance(result.topics, tuple)
+        self.assertIsInstance(result.teacher_focus, tuple)
+
+    def test_laffer_two_marker_gets_teacher_focus(self):
+        result = classify_question(
+            "With reference to a Laffer curve, explain why tax revenue may fall.",
+            marks=2,
+        )
+
+        self.assertIn("Tax systems and Laffer curve", result.topics)
+        self.assertIn("Laffer curve 2-marker", result.teacher_focus)
+
+    def test_growth_ten_marker_gets_teacher_focus(self):
+        result = classify_question(
+            "Discuss the consequences of long-run economic growth.",
+            marks=10,
+        )
+
+        self.assertIn("Economic growth", result.topics)
+        self.assertIn("Economic growth 10-marker", result.teacher_focus)
+
+    def test_lorenz_or_gini_gets_calculation_focus(self):
+        result = classify_question(
+            "Using the Lorenz curve, calculate the Gini coefficient.",
+            marks=4,
+        )
+
+        self.assertIn("Income inequality, Lorenz and Gini", result.topics)
+        self.assertIn("Lorenz curve and calculation", result.teacher_focus)
+
+    def test_micro_diagram_command_gets_teacher_focus(self):
+        result = classify_question(
+            "Using a diagram, explain the effect of a subsidy on supply.",
+            marks=4,
+        )
+
+        self.assertIn("Introduction, demand and supply", result.topics)
+        self.assertIn("Government intervention", result.topics)
+        self.assertIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_tax_topic_gets_tax_focus(self):
+        result = classify_question(
+            "Explain how an indirect tax affects equilibrium price.",
+            marks=4,
+        )
+
+        self.assertIn("Tax systems and Laffer curve", result.topics)
+        self.assertIn("Tax-focused", result.teacher_focus)
+
+    def test_question_can_receive_multiple_topic_labels(self):
+        result = classify_question(
+            "Explain how a Pigouvian tax can correct a negative externality.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            (
+                "Market failure and externalities",
+                "Tax systems and Laffer curve",
+            ),
+        )
+
+    def test_tax_does_not_match_unrelated_substring(self):
+        result = classify_question(
+            "State two characteristics of a public good.",
+            marks=2,
+        )
+
+        self.assertNotIn("Tax systems and Laffer curve", result.topics)
+        self.assertNotIn("Tax-focused", result.teacher_focus)
+
+    def test_state_and_identify_do_not_match_tax_or_ad(self):
+        result = classify_question(
+            "State and identify two features shown in the trade data.",
+            marks=2,
+        )
+
+        self.assertNotIn("Tax systems and Laffer curve", result.topics)
+        self.assertNotIn("Aggregate demand and aggregate supply", result.topics)
+
+    def test_elasticity_acronyms_require_phrase_boundaries(self):
+        result = classify_question(
+            "A pedestrian yielded after pesticide use.",
+            marks=2,
+        )
+
+        self.assertNotIn("Elasticities", result.topics)
+
+    def test_out_of_scope_question_is_rejected(self):
+        result = classify_question(
+            "Explain how a central bank may change the exchange rate.",
+            marks=4,
+        )
+
+        self.assertFalse(result.in_scope)
+        self.assertEqual(result.topics, ())
+        self.assertEqual(result.teacher_focus, ())
+
+
+if __name__ == "__main__":
+    unittest.main()
