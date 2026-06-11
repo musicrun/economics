@@ -88,6 +88,19 @@ class DatasetContractTests(unittest.TestCase):
         ids = [item["id"] for item in items]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_generated_assets_exist(self):
+        path = Path("assets/questions.json")
+        if not path.exists():
+            self.skipTest("dataset has not been generated yet")
+        items = json.loads(path.read_text(encoding="utf-8"))
+        self.assertGreater(len(items), 0)
+        for item in items:
+            self.assertTrue(Path(item["questionImage"]).exists(), item["id"])
+            if item["contextImage"]:
+                self.assertTrue(Path(item["contextImage"]).exists(), item["id"])
+            self.assertTrue(item["topics"])
+            self.assertRegex(item["questionLabel"], r"^\d+")
+
 
 if __name__ == "__main__":
     unittest.main()

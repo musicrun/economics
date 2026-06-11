@@ -1,0 +1,9 @@
+[
+  {"page": 0, "x0": 42, "y0": 100, "x1": 55, "y1": 115, "text": "1."},
+  {"page": 0, "x0": 70, "y0": 100, "x1": 500, "y1": 115, "text": "Study the extract about a tax on fuel."},
+  {"page": 0, "x0": 70, "y0": 180, "x1": 88, "y1": 195, "text": "(a)"},
+  {"page": 0, "x0": 100, "y0": 180, "x1": 500, "y1": 195, "text": "Define indirect tax. [2]"},
+  {"page": 0, "x0": 70, "y0": 240, "x1": 88, "y1": 255, "text": "(b)"},
+  {"page": 0, "x0": 100, "y0": 240, "x1": 500, "y1": 255, "text": "Using a diagram, explain the effect of the tax. [4]"},
+  {"page": 0, "x0": 42, "y0": 330, "x1": 55, "y1": 345, "text": "2."}
+]

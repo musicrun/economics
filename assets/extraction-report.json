@@ -1,0 +1,40 @@
+{
+  "papers_scanned": 93,
+  "questions_detected": 330,
+  "parts_detected": 1885,
+  "included": 501,
+  "out_of_scope": 1357,
+  "low_confidence": 0,
+  "missing_markscheme": 0,
+  "render_errors": [],
+  "source_issues": [
+    "Question paper collision with differing sha256 or missing hashes; selected C:\\Users\\saifn\\Downloads\\Economics Past Papers\\Paper 3\\2023 - November\\Economics_paper_3_HL.pdf over C:\\Users\\saifn\\Downloads\\Economics Past Papers\\Paper 3\\2023 - November\\Economics_paper_3_HL_cadc0ba8.pdf"
+  ],
+  "by_topic": {
+    "Introduction, demand and supply": 179,
+    "Elasticities": 34,
+    "Government intervention": 61,
+    "Income inequality, Lorenz and Gini": 32,
+    "Aggregate demand and aggregate supply": 81,
+    "Economic growth": 96,
+    "GDP, circular flow and business cycle": 51,
+    "Market failure and externalities": 34,
+    "Tax systems and Laffer curve": 26,
+    "Public goods and common-access resources": 2
+  },
+  "by_teacher_focus": {
+    "Microeconomics diagram": 65,
+    "Lorenz curve and calculation": 27,
+    "Economic growth 10-marker": 4,
+    "Tax-focused": 26
+  },
+  "by_paper": {
+    "2": 310,
+    "3": 191
+  },
+  "by_level": {
+    "HL": 322,
+    "SL": 142,
+    "HLSL": 37
+  }
+}

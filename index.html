@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Economics Finals Practice</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="brand-mark">E</span>
+          <div><h1>Economics Practice</h1><p>Paper 2 and 3 question bank</p></div>
+        </header>
+        <label>Paper<select id="paperFilter"><option value="all">All papers</option><option value="2">Paper 2</option><option value="3">Paper 3</option></select></label>
+        <label>Level<select id="levelFilter"><option value="all">All levels</option><option value="HL">HL</option><option value="SL">SL</option><option value="HLSL">Combined HL/SL</option></select></label>
+        <label>Topic<select id="topicFilter"><option value="all">All topics</option></select></label>
+        <label>Teacher focus<select id="focusFilter"><option value="all">All focus areas</option></select></label>
+        <div class="filter-grid">
+          <label>Marks<select id="marksFilter"><option value="all">Any</option></select></label>
+          <label>Year<select id="yearFilter"><option value="all">Any</option></select></label>
+        </div>
+        <label>Search<input id="searchBox" type="search" placeholder="tax, Lorenz, growth..." /></label>
+        <div class="metrics">
+          <div><strong id="availableCount">0</strong><span>available</span></div>
+          <div><strong id="answeredCount">0</strong><span>answered</span></div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="downloadAnswers" class="primary">Download answers</button>
+          <button id="clearAnswers" class="secondary">Clear answers</button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button id="previousQuestion" class="secondary">Previous</button>
+          <span id="positionLabel">0 of 0</span>
+          <button id="nextQuestion" class="primary">Next</button>
+        </header>
+        <section id="questionHost" aria-live="polite"></section>
+      </main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
