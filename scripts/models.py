@@ -1,4 +1,22 @@
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
+from typing import TypedDict
+
+
+class PracticeItemPayload(TypedDict):
+    id: str
+    paper: int
+    level: str
+    year: int
+    session: str
+    sourceId: str
+    questionLabel: str
+    marks: int | None
+    topics: list[str]
+    teacherFocus: list[str]
+    questionImage: str
+    contextImage: str | None
+    searchText: str
+    markscheme: str
 
 
 @dataclass(frozen=True)
@@ -11,28 +29,31 @@ class PracticeItem:
     source_id: str
     question_label: str
     marks: int | None
-    topics: list[str]
-    teacher_focus: list[str]
+    topics: tuple[str, ...]
+    teacher_focus: tuple[str, ...]
     question_image: str
     context_image: str | None
     search_text: str
     markscheme: str
 
-    def to_dict(self) -> dict:
-        raw = asdict(self)
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "topics", tuple(self.topics))
+        object.__setattr__(self, "teacher_focus", tuple(self.teacher_focus))
+
+    def to_dict(self) -> PracticeItemPayload:
         return {
-            "id": raw["id"],
-            "paper": raw["paper"],
-            "level": raw["source_level"],
-            "year": raw["year"],
-            "session": raw["session"],
-            "sourceId": raw["source_id"],
-            "questionLabel": raw["question_label"],
-            "marks": raw["marks"],
-            "topics": raw["topics"],
-            "teacherFocus": raw["teacher_focus"],
-            "questionImage": raw["question_image"],
-            "contextImage": raw["context_image"],
-            "search_text": raw["search_text"],
-            "markscheme": raw["markscheme"],
+            "id": self.id,
+            "paper": self.paper,
+            "level": self.source_level,
+            "year": self.year,
+            "session": self.session,
+            "sourceId": self.source_id,
+            "questionLabel": self.question_label,
+            "marks": self.marks,
+            "topics": list(self.topics),
+            "teacherFocus": list(self.teacher_focus),
+            "questionImage": self.question_image,
+            "contextImage": self.context_image,
+            "searchText": self.search_text,
+            "markscheme": self.markscheme,
         }

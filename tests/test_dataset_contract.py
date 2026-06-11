@@ -39,10 +39,37 @@ class DatasetContractTests(unittest.TestCase):
                 "teacherFocus": ["Tax-focused"],
                 "questionImage": "assets/question-images/ECO-0001.webp",
                 "contextImage": "assets/context-images/context-001.webp",
-                "search_text": "Calculate the indirect tax per unit.",
+                "searchText": "Calculate the indirect tax per unit.",
                 "markscheme": "Award [1] for...",
             },
         )
+
+    def test_practice_item_stores_topic_collections_as_immutable_tuples(self):
+        item = PracticeItem(
+            id="ECO-0001",
+            paper=2,
+            source_level="HL",
+            year=2024,
+            session="May",
+            source_id="2024-may-p2-hl-tz1-q1",
+            question_label="1(a)(i)",
+            marks=2,
+            topics=["Taxation"],
+            teacher_focus=["Tax-focused"],
+            question_image="assets/question-images/ECO-0001.webp",
+            context_image=None,
+            search_text="Calculate the indirect tax per unit.",
+            markscheme="Award [1] for...",
+        )
+
+        self.assertEqual(item.topics, ("Taxation",))
+        self.assertEqual(item.teacher_focus, ("Tax-focused",))
+        with self.assertRaises(TypeError):
+            item.topics[0] = "Macroeconomics"
+        with self.assertRaises(TypeError):
+            item.teacher_focus[0] = "Diagram-focused"
+        self.assertEqual(item.to_dict()["topics"], ["Taxation"])
+        self.assertEqual(item.to_dict()["teacherFocus"], ["Tax-focused"])
 
     def test_generated_manifest_has_unique_ids(self):
         path = Path("assets/questions.json")
