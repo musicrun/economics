@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TypedDict
 
@@ -29,8 +30,8 @@ class PracticeItem:
     source_id: str
     question_label: str
     marks: int | None
-    topics: tuple[str, ...]
-    teacher_focus: tuple[str, ...]
+    topics: Sequence[str]
+    teacher_focus: Sequence[str]
     question_image: str
     context_image: str | None
     search_text: str

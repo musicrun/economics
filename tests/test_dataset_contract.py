@@ -1,11 +1,19 @@
 import json
 import unittest
+from collections.abc import Sequence
 from pathlib import Path
+from typing import get_type_hints
 
 from scripts.models import PracticeItem
 
 
 class DatasetContractTests(unittest.TestCase):
+    def test_practice_item_accepts_sequence_topic_inputs(self):
+        annotations = get_type_hints(PracticeItem)
+
+        self.assertEqual(annotations["topics"], Sequence[str])
+        self.assertEqual(annotations["teacher_focus"], Sequence[str])
+
     def test_practice_item_serializes_required_fields(self):
         item = PracticeItem(
             id="ECO-0001",
