@@ -1,0 +1,9 @@
+.git/
+.vercel/
+docs/
+scripts/
+tests/
+tmp/
+__pycache__/
+*.pyc
+.server-port
