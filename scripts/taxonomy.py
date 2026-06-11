@@ -52,7 +52,6 @@ TOPIC_PHRASES = {
         "real gdp",
         "gdp per capita",
         "business cycle",
-        "economic activity",
     ),
     "Aggregate demand and aggregate supply": (
         "aggregate demand",
@@ -100,10 +99,38 @@ MICRO_TOPICS = (
     "Market failure and externalities",
 )
 
-DIAGRAM_COMMANDS = (
-    "draw a diagram",
-    "using a diagram",
-    "with the aid of a diagram",
+PLURALIZABLE_WORDS = frozenset(
+    {
+        "benefit",
+        "ceiling",
+        "coefficient",
+        "cost",
+        "curve",
+        "cycle",
+        "demand",
+        "distribution",
+        "elasticity",
+        "externality",
+        "failure",
+        "floor",
+        "flow",
+        "good",
+        "index",
+        "inequality",
+        "output",
+        "price",
+        "product",
+        "provision",
+        "regulation",
+        "resource",
+        "revenue",
+        "rider",
+        "scarcity",
+        "subsidy",
+        "supply",
+        "surplus",
+        "tax",
+    }
 )
 
 CONTEXT_DEPENDENT_MICRO_PHRASES = ("demand", "supply", "equilibrium price")
@@ -115,6 +142,25 @@ FOREIGN_EXCHANGE_PHRASES = (
     "currency market",
 )
 
+DIAGRAM_COMMAND_PATTERN = re.compile(
+    r"(?<![a-z0-9])"
+    r"(?:"
+    r"(?:draw|use|using)\s+(?:a\s+)?diagrams?"
+    r"|with\s+(?:the\s+)?aid\s+of\s+(?:a\s+)?diagrams?"
+    r")"
+    r"(?![a-z0-9])",
+    flags=re.IGNORECASE,
+)
+
+PRODUCT_EQUILIBRIUM_PATTERN = re.compile(
+    r"(?<![a-z0-9])"
+    r"(?:market\s+equilibrium|equilibrium\s+prices?\s+(?:of|for)\s+"
+    r"(?!foreign\s+currenc(?:y|ies)\b|currenc(?:y|ies)\b|"
+    r"exchange\s+rates?\b|price\s+levels?\b)"
+    r"[a-z0-9])",
+    flags=re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True)
 class Classification:
@@ -123,17 +169,41 @@ class Classification:
     in_scope: bool
 
 
+def _plural_form(word: str) -> str:
+    if word == "index":
+        return r"(?:index|indexes|indices)"
+    if word.endswith("y") and len(word) > 1 and word[-2] not in "aeiou":
+        return rf"(?:{re.escape(word)}|{re.escape(word[:-1])}ies)"
+    if word.endswith(("s", "x", "z", "ch", "sh")):
+        return rf"(?:{re.escape(word)}|{re.escape(word)}es)"
+    return rf"(?:{re.escape(word)}|{re.escape(word)}s)"
+
+
+def _phrase_pattern(phrase: str) -> str:
+    words = phrase.split()
+    return r"\s+".join(
+        _plural_form(word)
+        if word in PLURALIZABLE_WORDS
+        else re.escape(word)
+        for word in words
+    )
+
+
 def phrase_present(text: str, phrase: str) -> bool:
-    pattern = r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])"
-    return re.search(pattern, text.lower()) is not None
+    pattern = r"(?<![a-z0-9])" + _phrase_pattern(phrase) + r"(?![a-z0-9])"
+    return re.search(pattern, text, flags=re.IGNORECASE) is not None
+
+
+def diagram_command_present(text: str) -> bool:
+    return DIAGRAM_COMMAND_PATTERN.search(text) is not None
 
 
 def classify_question(text: str, marks: int | None) -> Classification:
-    topics = [
+    matched_topics: tuple[str, ...] = tuple(
         topic
         for topic, phrases in TOPIC_PHRASES.items()
         if any(phrase_present(text, phrase) for phrase in phrases)
-    ]
+    )
 
     micro_topic = "Introduction, demand and supply"
     specific_micro_phrases = tuple(
@@ -141,24 +211,23 @@ def classify_question(text: str, marks: int | None) -> Classification:
         for phrase in TOPIC_PHRASES[micro_topic]
         if phrase not in CONTEXT_DEPENDENT_MICRO_PHRASES
     )
-    generic_micro_context = (
-        "Aggregate demand and aggregate supply" in topics
-        or any(
-            phrase_present(text, phrase)
-            for phrase in FOREIGN_EXCHANGE_PHRASES
+    suppressible_context = (
+        "Aggregate demand and aggregate supply" in matched_topics
+        or any(phrase_present(text, phrase) for phrase in FOREIGN_EXCHANGE_PHRASES)
+    )
+    explicit_product_market_signal = (
+        any(phrase_present(text, phrase) for phrase in specific_micro_phrases)
+        or PRODUCT_EQUILIBRIUM_PATTERN.search(text) is not None
+    )
+    topics: tuple[str, ...] = tuple(
+        topic
+        for topic in matched_topics
+        if not (
+            topic == micro_topic
+            and suppressible_context
+            and not explicit_product_market_signal
         )
     )
-    if (
-        micro_topic in topics
-        and generic_micro_context
-        and not any(
-            phrase_present(text, phrase)
-            for phrase in specific_micro_phrases
-        )
-    ):
-        topics.remove(micro_topic)
-
-    topics = tuple(topics)
 
     focus = []
     if "Economic growth" in topics and marks == 10:
@@ -170,7 +239,7 @@ def classify_question(text: str, marks: int | None) -> Classification:
         for phrase in ("lorenz curve", "gini coefficient", "gini index")
     ):
         focus.append("Lorenz curve and calculation")
-    if any(phrase_present(text, command) for command in DIAGRAM_COMMANDS) and any(
+    if diagram_command_present(text) and any(
         topic in topics for topic in MICRO_TOPICS
     ):
         focus.append("Microeconomics diagram")

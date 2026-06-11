@@ -68,6 +68,20 @@ class TaxonomyTests(unittest.TestCase):
         self.assertIn("Government intervention", result.topics)
         self.assertIn("Microeconomics diagram", result.teacher_focus)
 
+    def test_micro_diagram_command_accepts_normal_variants(self):
+        commands = (
+            "Use a diagram to explain a subsidy.",
+            "Using diagrams, explain a subsidy.",
+            "With aid of a diagram, explain a subsidy.",
+            "With the aid of diagrams, explain a subsidy.",
+        )
+
+        for text in commands:
+            with self.subTest(text=text):
+                result = classify_question(text, marks=4)
+                self.assertIn("Government intervention", result.topics)
+                self.assertIn("Microeconomics diagram", result.teacher_focus)
+
     def test_aggregate_demand_supply_does_not_trigger_micro_topic_or_focus(self):
         result = classify_question(
             "Using a diagram, explain changes in aggregate demand and aggregate supply.",
@@ -79,6 +93,35 @@ class TaxonomyTests(unittest.TestCase):
             ("Aggregate demand and aggregate supply",),
         )
         self.assertNotIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_aggregate_diagrams_do_not_get_micro_focus(self):
+        result = classify_question(
+            "Use diagrams to explain aggregate demand and aggregate supply.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            ("Aggregate demand and aggregate supply",),
+        )
+        self.assertNotIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_explicit_product_micro_signal_survives_aggregate_context(self):
+        result = classify_question(
+            "Using a diagram, explain how subsidies affect the equilibrium price "
+            "of coffee and aggregate demand.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            (
+                "Introduction, demand and supply",
+                "Government intervention",
+                "Aggregate demand and aggregate supply",
+            ),
+        )
+        self.assertIn("Microeconomics diagram", result.teacher_focus)
 
     def test_aggregate_demand_price_level_is_macro_only(self):
         result = classify_question(
@@ -138,6 +181,91 @@ class TaxonomyTests(unittest.TestCase):
 
         self.assertIn("Tax systems and Laffer curve", result.topics)
         self.assertIn("Tax-focused", result.teacher_focus)
+
+    def test_normal_noun_phrase_plurals_match_topics(self):
+        cases = (
+            (
+                "Compare public goods and common access resources.",
+                "Public goods and common-access resources",
+            ),
+            (
+                "Explain how indirect taxes affect negative externalities.",
+                "Market failure and externalities",
+            ),
+            (
+                "Explain how indirect taxes affect negative externalities.",
+                "Tax systems and Laffer curve",
+            ),
+            (
+                "Evaluate subsidies and price ceilings.",
+                "Government intervention",
+            ),
+            (
+                "Compare price floors, direct provisions, and regulations.",
+                "Government intervention",
+            ),
+            (
+                "Compare consumer surpluses and producer surpluses.",
+                "Introduction, demand and supply",
+            ),
+            (
+                "Calculate price elasticities of demand and supply.",
+                "Elasticities",
+            ),
+            (
+                "Discuss market failures, external costs, and social benefits.",
+                "Market failure and externalities",
+            ),
+            (
+                "Explain free riders in public goods.",
+                "Public goods and common-access resources",
+            ),
+            (
+                "Compare Lorenz curves and Gini coefficients.",
+                "Income inequality, Lorenz and Gini",
+            ),
+            (
+                "Compare income inequalities between countries.",
+                "Income inequality, Lorenz and Gini",
+            ),
+            (
+                "Explain business cycles using gross domestic products.",
+                "GDP, circular flow and business cycle",
+            ),
+        )
+
+        for text, topic in cases:
+            with self.subTest(text=text, topic=topic):
+                self.assertIn(topic, classify_question(text, marks=4).topics)
+
+    def test_plural_support_preserves_phrase_boundaries(self):
+        result = classify_question(
+            "Discuss subsidization, public goodness, ceilinged prices, and taxing.",
+            marks=4,
+        )
+
+        self.assertEqual(result.topics, ())
+        self.assertFalse(result.in_scope)
+
+    def test_monetary_policy_economic_activity_is_out_of_scope(self):
+        result = classify_question(
+            "Explain how monetary policy may affect economic activity.",
+            marks=4,
+        )
+
+        self.assertEqual(result.topics, ())
+        self.assertFalse(result.in_scope)
+
+    def test_economic_activity_with_business_cycle_context_is_in_scope(self):
+        result = classify_question(
+            "Explain changes in economic activity during business cycles.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            ("GDP, circular flow and business cycle",),
+        )
 
     def test_question_can_receive_multiple_topic_labels(self):
         result = classify_question(
