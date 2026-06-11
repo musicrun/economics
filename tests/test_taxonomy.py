@@ -123,6 +123,40 @@ class TaxonomyTests(unittest.TestCase):
         )
         self.assertIn("Microeconomics diagram", result.teacher_focus)
 
+    def test_micro_policy_equilibrium_survives_aggregate_context(self):
+        result = classify_question(
+            "Using a diagram, explain how a subsidy affects equilibrium price "
+            "and aggregate demand.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            (
+                "Introduction, demand and supply",
+                "Government intervention",
+                "Aggregate demand and aggregate supply",
+            ),
+        )
+        self.assertIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_appropriate_demand_supply_diagram_gets_micro_focus(self):
+        for text in (
+            "Using an appropriate diagram, explain a price ceiling.",
+            "Using a demand and supply diagram, explain an indirect tax.",
+        ):
+            with self.subTest(text=text):
+                result = classify_question(text, marks=4)
+                self.assertIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_common_access_hyphenation_is_supported(self):
+        result = classify_question(
+            "Explain why common-access resources may be overused.",
+            marks=4,
+        )
+
+        self.assertIn("Public goods and common-access resources", result.topics)
+
     def test_aggregate_demand_price_level_is_macro_only(self):
         result = classify_question(
             "Using a diagram, explain how aggregate demand determines the equilibrium price level.",

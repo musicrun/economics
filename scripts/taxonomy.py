@@ -145,7 +145,10 @@ FOREIGN_EXCHANGE_PHRASES = (
 DIAGRAM_COMMAND_PATTERN = re.compile(
     r"(?<![a-z0-9])"
     r"(?:"
-    r"(?:draw|use|using)\s+(?:a\s+)?diagrams?"
+    r"(?:draw|use|using)\s+"
+    r"(?:(?:an?|the)\s+)?"
+    r"(?:(?:appropriate|relevant|labelled|labeled|demand\s+and\s+supply)\s+)?"
+    r"diagrams?"
     r"|with\s+(?:the\s+)?aid\s+of\s+(?:a\s+)?diagrams?"
     r")"
     r"(?![a-z0-9])",
@@ -181,7 +184,7 @@ def _plural_form(word: str) -> str:
 
 def _phrase_pattern(phrase: str) -> str:
     words = phrase.split()
-    return r"\s+".join(
+    return r"[\s-]+".join(
         _plural_form(word)
         if word in PLURALIZABLE_WORDS
         else re.escape(word)
@@ -218,6 +221,20 @@ def classify_question(text: str, marks: int | None) -> Classification:
     explicit_product_market_signal = (
         any(phrase_present(text, phrase) for phrase in specific_micro_phrases)
         or PRODUCT_EQUILIBRIUM_PATTERN.search(text) is not None
+        or (
+            phrase_present(text, "equilibrium price")
+            and any(
+                phrase_present(text, phrase)
+                for phrase in (
+                    "subsidy",
+                    "indirect tax",
+                    "price ceiling",
+                    "price floor",
+                    "maximum price",
+                    "minimum price",
+                )
+            )
+        )
     )
     topics: tuple[str, ...] = tuple(
         topic
