@@ -106,7 +106,7 @@ DIAGRAM_COMMANDS = (
     "with the aid of a diagram",
 )
 
-GENERIC_MICRO_PHRASES = ("demand", "supply")
+CONTEXT_DEPENDENT_MICRO_PHRASES = ("demand", "supply", "equilibrium price")
 
 FOREIGN_EXCHANGE_PHRASES = (
     "exchange rate",
@@ -139,7 +139,7 @@ def classify_question(text: str, marks: int | None) -> Classification:
     specific_micro_phrases = tuple(
         phrase
         for phrase in TOPIC_PHRASES[micro_topic]
-        if phrase not in GENERIC_MICRO_PHRASES
+        if phrase not in CONTEXT_DEPENDENT_MICRO_PHRASES
     )
     generic_micro_context = (
         "Aggregate demand and aggregate supply" in topics

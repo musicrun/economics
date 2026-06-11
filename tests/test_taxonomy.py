@@ -80,9 +80,31 @@ class TaxonomyTests(unittest.TestCase):
         )
         self.assertNotIn("Microeconomics diagram", result.teacher_focus)
 
+    def test_aggregate_demand_price_level_is_macro_only(self):
+        result = classify_question(
+            "Using a diagram, explain how aggregate demand determines the equilibrium price level.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            ("Aggregate demand and aggregate supply",),
+        )
+        self.assertNotIn("Microeconomics diagram", result.teacher_focus)
+
     def test_foreign_exchange_demand_supply_is_out_of_scope(self):
         result = classify_question(
             "Explain the demand for and supply of foreign currency in the foreign exchange market.",
+            marks=4,
+        )
+
+        self.assertFalse(result.in_scope)
+        self.assertEqual(result.topics, ())
+        self.assertEqual(result.teacher_focus, ())
+
+    def test_foreign_currency_equilibrium_price_is_out_of_scope(self):
+        result = classify_question(
+            "Explain the equilibrium price of foreign currency in the foreign exchange market.",
             marks=4,
         )
 
@@ -98,6 +120,15 @@ class TaxonomyTests(unittest.TestCase):
 
         self.assertEqual(result.topics, ("Introduction, demand and supply",))
         self.assertIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_product_market_equilibrium_price_remains_micro(self):
+        result = classify_question(
+            "Explain how demand and supply determine the equilibrium price of coffee.",
+            marks=4,
+        )
+
+        self.assertEqual(result.topics, ("Introduction, demand and supply",))
+        self.assertTrue(result.in_scope)
 
     def test_tax_topic_gets_tax_focus(self):
         result = classify_question(
