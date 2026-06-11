@@ -68,6 +68,37 @@ class TaxonomyTests(unittest.TestCase):
         self.assertIn("Government intervention", result.topics)
         self.assertIn("Microeconomics diagram", result.teacher_focus)
 
+    def test_aggregate_demand_supply_does_not_trigger_micro_topic_or_focus(self):
+        result = classify_question(
+            "Using a diagram, explain changes in aggregate demand and aggregate supply.",
+            marks=4,
+        )
+
+        self.assertEqual(
+            result.topics,
+            ("Aggregate demand and aggregate supply",),
+        )
+        self.assertNotIn("Microeconomics diagram", result.teacher_focus)
+
+    def test_foreign_exchange_demand_supply_is_out_of_scope(self):
+        result = classify_question(
+            "Explain the demand for and supply of foreign currency in the foreign exchange market.",
+            marks=4,
+        )
+
+        self.assertFalse(result.in_scope)
+        self.assertEqual(result.topics, ())
+        self.assertEqual(result.teacher_focus, ())
+
+    def test_ordinary_market_demand_supply_remains_in_scope(self):
+        result = classify_question(
+            "Using a diagram, explain how an increase in demand affects market equilibrium.",
+            marks=4,
+        )
+
+        self.assertEqual(result.topics, ("Introduction, demand and supply",))
+        self.assertIn("Microeconomics diagram", result.teacher_focus)
+
     def test_tax_topic_gets_tax_focus(self):
         result = classify_question(
             "Explain how an indirect tax affects equilibrium price.",

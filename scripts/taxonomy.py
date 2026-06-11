@@ -106,6 +106,15 @@ DIAGRAM_COMMANDS = (
     "with the aid of a diagram",
 )
 
+GENERIC_MICRO_PHRASES = ("demand", "supply")
+
+FOREIGN_EXCHANGE_PHRASES = (
+    "exchange rate",
+    "foreign exchange",
+    "foreign currency",
+    "currency market",
+)
+
 
 @dataclass(frozen=True)
 class Classification:
@@ -120,11 +129,36 @@ def phrase_present(text: str, phrase: str) -> bool:
 
 
 def classify_question(text: str, marks: int | None) -> Classification:
-    topics = tuple(
+    topics = [
         topic
         for topic, phrases in TOPIC_PHRASES.items()
         if any(phrase_present(text, phrase) for phrase in phrases)
+    ]
+
+    micro_topic = "Introduction, demand and supply"
+    specific_micro_phrases = tuple(
+        phrase
+        for phrase in TOPIC_PHRASES[micro_topic]
+        if phrase not in GENERIC_MICRO_PHRASES
     )
+    generic_micro_context = (
+        "Aggregate demand and aggregate supply" in topics
+        or any(
+            phrase_present(text, phrase)
+            for phrase in FOREIGN_EXCHANGE_PHRASES
+        )
+    )
+    if (
+        micro_topic in topics
+        and generic_micro_context
+        and not any(
+            phrase_present(text, phrase)
+            for phrase in specific_micro_phrases
+        )
+    ):
+        topics.remove(micro_topic)
+
+    topics = tuple(topics)
 
     focus = []
     if "Economic growth" in topics and marks == 10:
