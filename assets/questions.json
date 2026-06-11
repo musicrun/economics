@@ -5809,6 +5809,27 @@
     "markscheme": "(f)\nUsing an externalities diagram, explain how government subsidies to improve\nsanitation could achieve allocative efficiency in Bhutan’s sanitation services market\n(Table 5).\n[4] \nLevel \nMarks \n0 \nThe work does not meet a standard described by the \ndescriptors below. \n0 \n1 \nThere is a correct diagram OR an accurate written response. \n1–2 \nFor a correctly labelled externalities diagram, showing MSB \nhigher than MPB and the MPC shifting right (downwards) to \nreach (or get closer to) the social optimal output. \nN.B. If the shift of the MPC/S curve is not shown, the diagram \nmay still be awarded [1], provided the positive consumption \nexternality is fully and correctly illustrated. Alternatively, a \npositive externality from production diagram may be awarded [1] \nif it shows the correct effect of the subsidy (that is, a rightward \nshift of the MPC/S curve) and is otherwise fully and correctly \ndrawn and labelled. \nOR  \nfor an explanation that government subsidies would decrease \nthe cost of production, increasing the supply/provision/ \nproduction of sanitation services, resulting in (one of the \nfollowing):    \n•\nan increase in the quantity of sanitation services at/towards\nQ0\n•\nmore resources being allocated to this market\n•\nthe removal/reduction of the welfare loss\n•\na new equilibrium where MSB=MSC.\nN.B. If a candidate incorrectly identifies the situation as a \npositive production externality, resulting in a loss of mark on the \ndiagram, this should not be penalised again in the explanation. \nThe explanation may still be awarded up to 2 marks if it \notherwise meets the markscheme requirements. \n\n– 23 –\n2225 – 5207M \n2 \nThere is a correct diagram AND an accurate written response. \n3–4 \nFor a correctly labelled externalities diagram, showing MSB \nhigher than MPB and the MPC shifting right (downwards) to \nreach (or get closer to) the social optimal output.  \nN.B. If the shift of the MPC/S curve is not shown, the diagram \nmay still be awarded [1], provided the positive consumption \nexternality is fully and correctly illustrated. Alternatively, a \npositive externality from production diagram may be awarded [1] \nif it shows the correct effect of the subsidy (that is, a rightward \nshift of the MPC/S curve) and is otherwise fully and correctly \ndrawn and labelled. \nAND \nfor an explanation that government subsidies would decrease \nthe cost of production, increasing the supply/provision/ \nproduction of sanitation services, resulting in (one of the \nfollowing):    \n•\nan increase in the quantity of sanitation services at/towards\nQ0\n•\nmore resources being allocated to this market\n•\nthe removal/reduction of the welfare loss\n•\na new equilibrium where MSB=MSC.\nN.B. If a candidate incorrectly identifies the situation as a \npositive production externality, resulting in a loss of mark on the \ndiagram, this should not be penalised again in the explanation. \nThe explanation may still be awarded up to 2 marks if it \notherwise meets the markscheme requirements. \nCandidates who label diagrams incorrectly can be awarded a maximum of [3]. \n The vertical axis may be labelled price, P, costs or benefits. The horizontal axis \nmay be labelled quantity or Q. A title is not necessary. \n\n– 24 –\n2225 – 5207M"
   },
   {
+    "id": "PRACTICE-LAFFER-2M",
+    "paper": 2,
+    "level": "HLSL",
+    "year": 2026,
+    "session": "Supplementary practice",
+    "sourceId": "teacher-practice-laffer-2m",
+    "questionLabel": "1",
+    "marks": 2,
+    "topics": [
+      "Tax systems and Laffer curve"
+    ],
+    "teacherFocus": [
+      "Laffer curve 2-marker",
+      "Tax-focused"
+    ],
+    "questionImage": "assets/question-images/PRACTICE-LAFFER-2M.webp",
+    "contextImage": null,
+    "searchText": "Explain why tax revenue may fall when a government increases the tax rate beyond the revenue-maximizing point on a Laffer curve.",
+    "markscheme": "Award [1] for explaining that a higher tax rate can reduce incentives to work, invest or declare taxable income.\n\nAward [1] for linking the resulting smaller tax base to a fall in total tax revenue."
+  },
+  {
     "id": "ECO-A20C402A46",
     "paper": 3,
     "level": "HL",

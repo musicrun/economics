@@ -60,6 +60,10 @@ Questions receive one or more teacher-focus labels when applicable:
 - Microeconomics diagram
 - Tax-focused
 
+When the archive has no Laffer question below five marks, the collection may
+include a clearly labelled teacher-created supplementary question rather than
+presenting generated material as an IB past-paper question.
+
 These labels are available through a dedicated filter and are independent of
 the broader topic filters.
 
@@ -183,4 +187,3 @@ The completed build must pass:
 - Matching markscheme data/assets
 - Extraction and QA report
 - Running local server on a port other than 8765
-

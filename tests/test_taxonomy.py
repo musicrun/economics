@@ -40,6 +40,22 @@ class TaxonomyTests(unittest.TestCase):
         self.assertIn("Tax systems and Laffer curve", result.topics)
         self.assertIn("Laffer curve 2-marker", result.teacher_focus)
 
+    def test_laffer_questions_below_five_marks_get_teacher_focus(self):
+        for marks in (1, 2, 3, 4):
+            with self.subTest(marks=marks):
+                result = classify_question(
+                    "Explain one implication of the Laffer curve.",
+                    marks=marks,
+                )
+
+                self.assertIn("Laffer curve 2-marker", result.teacher_focus)
+
+        result = classify_question(
+            "Explain how the Laffer curve may guide tax policy.",
+            marks=5,
+        )
+        self.assertNotIn("Laffer curve 2-marker", result.teacher_focus)
+
     def test_growth_ten_marker_gets_teacher_focus(self):
         result = classify_question(
             "Discuss the consequences of long-run economic growth.",

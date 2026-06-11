@@ -249,7 +249,7 @@ def classify_question(text: str, marks: int | None) -> Classification:
     focus = []
     if "Economic growth" in topics and marks == 10:
         focus.append("Economic growth 10-marker")
-    if phrase_present(text, "laffer curve") and marks == 2:
+    if phrase_present(text, "laffer curve") and marks is not None and 0 < marks < 5:
         focus.append("Laffer curve 2-marker")
     if any(
         phrase_present(text, phrase)

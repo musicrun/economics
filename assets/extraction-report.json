@@ -2,7 +2,7 @@
   "papers_scanned": 93,
   "questions_detected": 330,
   "parts_detected": 1885,
-  "included": 501,
+  "included": 502,
   "out_of_scope": 1357,
   "low_confidence": 0,
   "missing_markscheme": 0,
@@ -19,22 +19,23 @@
     "Economic growth": 96,
     "GDP, circular flow and business cycle": 51,
     "Market failure and externalities": 34,
-    "Tax systems and Laffer curve": 26,
+    "Tax systems and Laffer curve": 27,
     "Public goods and common-access resources": 2
   },
   "by_teacher_focus": {
     "Microeconomics diagram": 65,
     "Lorenz curve and calculation": 27,
     "Economic growth 10-marker": 4,
-    "Tax-focused": 26
+    "Tax-focused": 27,
+    "Laffer curve 2-marker": 1
   },
   "by_paper": {
-    "2": 310,
+    "2": 311,
     "3": 191
   },
   "by_level": {
     "HL": 322,
     "SL": 142,
-    "HLSL": 37
+    "HLSL": 38
   }
 }

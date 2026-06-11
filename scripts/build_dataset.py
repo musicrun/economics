@@ -19,6 +19,7 @@ from scripts.markschemes import extract_pdf_text, split_markscheme
 from scripts.models import PracticeItem
 from scripts.renderer import render_regions
 from scripts.source_catalog import SourcePair, pair_sources, read_manifest
+from scripts.supplemental import build_supplemental_items
 from scripts.taxonomy import classify_question
 
 
@@ -188,6 +189,8 @@ def build(
                         markscheme=markscheme,
                     )
                 )
+
+    items.extend(build_supplemental_items(output))
 
     unique: dict[tuple[str, int | None], PracticeItem] = {}
     for item in items:

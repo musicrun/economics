@@ -3,8 +3,8 @@
 ## Dataset
 
 - Source question-paper variants scanned: 93
-- Included rendered practice cards: 501
-- Paper 2 cards: 310
+- Included rendered practice cards: 502
+- Paper 2 cards: 311
 - Paper 3 cards: 191
 - HL cards: 322
 - SL cards: 142
@@ -16,18 +16,20 @@
 ## Teacher Focus
 
 - Economic growth 10-marker: 4
-- Laffer curve 2-marker: 0 exact past-paper matches
+- Laffer curve 2-marker: 1 supplementary practice question
 - Lorenz curve and calculation: 27
 - Microeconomics diagram: 65
-- Tax-focused: 26
+- Tax-focused: 27
 
 The archive contains a relevant Laffer-curve question from November 2011, but it
-is a 10-mark question rather than the exact predicted 2-mark format. It remains
-available through the tax and Laffer topic/search filters.
+is a 10-mark question rather than the exact predicted 2-mark format. A clearly
+labelled teacher-created 2-mark supplementary question is included in the
+Laffer focus collection, while the archived 10-mark question remains available
+through the tax and Laffer topic/search filters.
 
 ## Automated Verification
 
-- Python unit tests: 55 passing
+- Python unit tests: 57 passing
 - Node frontend tests: 3 passing
 - JavaScript syntax checks: passing
 - Generated question and context assets: all referenced files exist
