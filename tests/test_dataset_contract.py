@@ -1,0 +1,58 @@
+import json
+import unittest
+from pathlib import Path
+
+from scripts.models import PracticeItem
+
+
+class DatasetContractTests(unittest.TestCase):
+    def test_practice_item_serializes_required_fields(self):
+        item = PracticeItem(
+            id="ECO-0001",
+            paper=2,
+            source_level="HL",
+            year=2024,
+            session="May",
+            source_id="2024-may-p2-hl-tz1-q1",
+            question_label="1(a)(i)",
+            marks=2,
+            topics=["Taxation"],
+            teacher_focus=["Tax-focused"],
+            question_image="assets/question-images/ECO-0001.webp",
+            context_image="assets/context-images/context-001.webp",
+            search_text="Calculate the indirect tax per unit.",
+            markscheme="Award [1] for...",
+        )
+
+        self.assertEqual(
+            item.to_dict(),
+            {
+                "id": "ECO-0001",
+                "paper": 2,
+                "level": "HL",
+                "year": 2024,
+                "session": "May",
+                "sourceId": "2024-may-p2-hl-tz1-q1",
+                "questionLabel": "1(a)(i)",
+                "marks": 2,
+                "topics": ["Taxation"],
+                "teacherFocus": ["Tax-focused"],
+                "questionImage": "assets/question-images/ECO-0001.webp",
+                "contextImage": "assets/context-images/context-001.webp",
+                "search_text": "Calculate the indirect tax per unit.",
+                "markscheme": "Award [1] for...",
+            },
+        )
+
+    def test_generated_manifest_has_unique_ids(self):
+        path = Path("assets/questions.json")
+        if not path.exists():
+            self.skipTest("dataset has not been generated yet")
+
+        items = json.loads(path.read_text(encoding="utf-8"))
+        ids = [item["id"] for item in items]
+        self.assertEqual(len(ids), len(set(ids)))
+
+
+if __name__ == "__main__":
+    unittest.main()
